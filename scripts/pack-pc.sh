@@ -3,9 +3,11 @@
 # .sha256.
 #
 # The archive's root (no top directory) is what a piercloud unpacks into
-# /opt/pc-extensions/memberframe/: pc.json, durable/ (the extension pc-agentd
-# loads), shared/ (the framing primitives it imports) and LICENSE. pc.json is
-# stamped with the version, so the archive and its tag never skew.
+# /opt/pc-extensions/memberframe/ AND what Pi Roam loads as its plugin folder
+# (~/.config/pi/plugins/member-frame): pc.json, durable/ (the extension pc-agentd
+# loads), shared/ (the framing primitives it imports), plugin.json/plugin.ts/
+# worker.ts/package.json (the Pi Roam plugin pc.memberframe) and LICENSE. pc.json
+# is stamped with the version, so the archive and its tag never skew.
 # Reproducible: sorted names, fixed owner, mode and mtime, gzip without a name
 # or a time, so CI and a local pack agree byte for byte.
 set -euo pipefail
@@ -15,7 +17,8 @@ version=${2:-$(node -p "require('$root/package.json').version")}
 [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+([-+][0-9A-Za-z.-]+)?$ ]] || { echo "pack-pc: '$version' is not a version" >&2; exit 2; }
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
-cp -r "$root/pc.json" "$root/durable" "$root/shared" "$root/LICENSE" "$stage/"
+cp -r "$root/pc.json" "$root/durable" "$root/shared" "$root/LICENSE" "$root/README.md" "$root/CHANGELOG.md" "$stage/"
+cp "$root/plugin.json" "$root/plugin.ts" "$root/worker.ts" "$root/package.json" "$stage/"
 node -e '
 const fs = require("fs");
 const [dir, v] = process.argv.slice(1);

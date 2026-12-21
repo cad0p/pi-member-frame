@@ -1,6 +1,6 @@
 {
   "name": "@cad0p/pi-member-frame",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "description": "Frame each member's message with its authenticated sender and name the shared space's members, in pi-durable and Pi Roam.",
   "engines": {
@@ -10,10 +10,19 @@
     "durable",
     "shared",
     "pc.json",
+    "plugin.json",
+    "plugin.ts",
+    "worker.ts",
     "README.md",
     "CHANGELOG.md",
     "LICENSE"
   ],
+  "peerDependencies": {
+    "@earendil-works/p4": "^1.10.0"
+  },
+  "devDependencies": {
+    "@earendil-works/p4": "1.10.0"
+  },
   "keywords": [
     "pi-package",
     "pi",

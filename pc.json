@@ -1,6 +1,6 @@
 {
   "name": "memberframe",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "label": "pc",
   "durable": "durable/index.js",
   "tools": [],
