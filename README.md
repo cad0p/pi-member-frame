@@ -6,10 +6,11 @@ In a shared space, every member's message reaches the model inside a frame namin
 | --- | --- | --- |
 | shared primitives | `shared/frame.js` | validate and sort members, escape frame-looking body tags, frame a message, frame a request against authenticated entry senders, idempotence |
 | durable extension | `durable/index.js` | one `space` prompt section and one `pi.generation` `beforeRequest` hook, loaded by pc-agentd (bb) and Pi Roam through `HarnessPlugins` |
+| Pi Roam adapter | `plugin.json`, `plugin.ts`, `worker.ts`, `shared/pi.js` | the Pi Roam plugin `pc.memberframe`: contributes the durable extension to `HarnessPlugins`, with members from the conversation's distinct authenticated people and each entry's sender from its `inputAuthor` |
 
 ## Trust
 
-The sender and the members are facts the host adapter supplies (`host.memberFrame.members(conversationId, context)` and `host.memberFrame.sender(entry)`), taken only from authenticated records: on bb, pc-attribution's gate-stamped member and `/space` members, written by pc-agentd as a conversation facts doc; on Pi Roam, the conversation entries' own authenticated authors and members. Message text and the model can never set or spoof them. Every `<message`, `</message` and `<cross-session-message` inside a body is escaped to `&lt;`.
+The sender and the members are facts the host adapter supplies (`host.memberFrame.members(conversationId, context)` and `host.memberFrame.sender(entry)`), taken only from authenticated records: on bb, pc-attribution's gate-stamped member and `/space` members, written by pc-agentd as a conversation facts doc; on Pi Roam, the conversation entries' own `inputAuthor` records (written by trusted harness code from the caller, never from message text): a conversation's members are the distinct people its input entries hold, and a message's sender is its entry's author. Message text and the model can never set or spoof them. Every `<message`, `</message` and `<cross-session-message` inside a body is escaped to `&lt;`.
 
 ## Idempotence and cache
 
@@ -26,7 +27,7 @@ host.memberFrame = {
 
 ## Install
 
-The piercloud archive `pc-v<version>` carries `pc.json`, `durable/`, `shared/` and `LICENSE`. `scripts/pack-pc.sh [out-dir] [version]` builds it reproducibly and a `v<version>` tag releases it.
+The piercloud archive `pc-v<version>` carries `pc.json`, `durable/`, `shared/`, the Pi Roam plugin files (`plugin.json`, `plugin.ts`, `worker.ts`, `package.json`) and `LICENSE`, `README.md`, `CHANGELOG.md`. The same archive unpacks at `/opt/pc-extensions/memberframe/` for pc-agentd and at Pi Roam's plugin folder `~/.config/pi/plugins/member-frame`. `scripts/pack-pc.sh [out-dir] [version]` builds it reproducibly and a `v<version>` tag releases it.
 
 ## Test
 
